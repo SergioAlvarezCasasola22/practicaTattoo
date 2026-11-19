@@ -1,2 +1,5 @@
-@use "variables";
-@use "globals";
+@use "globals" as *;
+@use "layout";
+@use "components";
+@use "header";
+@use "footer";

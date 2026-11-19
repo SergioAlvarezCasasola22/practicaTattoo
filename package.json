@@ -1,7 +1,7 @@
 {
   "name": "practicatattoo",
-  "version": "0.0.0",
   "private": true,
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "sass": "^1.108.2",
-    "vite": "^8.3.6"
+    "sass": "^1.83.0",
+    "vite": "^6.0.0"
   }
 }
