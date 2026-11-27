@@ -1,0 +1,69 @@
+@use "globals" as *;
+
+.footer {
+  background-color: $color-fondo-surface;
+  padding: $padding-xl 0;
+
+  &__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: $padding-lg;
+
+    @include respond-to("desktop") {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__titulo {
+    display: flex;
+    align-items: center;
+    gap: $padding-sm;
+    margin-bottom: $padding-md;
+    font-family: $font-stack-encabezado;
+    font-size: $font-size-body;
+    font-weight: 600;
+
+    svg {
+      width: $icono-md;
+      height: $icono-md;
+      color: $color-primarios-neon-green;
+    }
+  }
+
+  address {
+    font-style: normal;
+
+    p {
+      margin-bottom: $padding-sm;
+      font-family: $font-stack-encabezado;
+      font-size: $font-size-cartas;
+    }
+  }
+
+  // Iconos redes
+  &__redes {
+    display: flex;
+    gap: $padding-md;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: block;
+      color: $color-primarios-neon-green;
+      transition: color $transicion, transform $transicion;
+
+      &:hover {
+        color: $color-secundarios-off-white;
+        transform: scale(1.15);
+      }
+    }
+
+    svg {
+      width: $icono-md;
+      height: $icono-md;
+    }
+  }
+}

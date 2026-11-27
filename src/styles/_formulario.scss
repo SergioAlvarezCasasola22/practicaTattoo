@@ -1,0 +1,51 @@
+@use "globals" as *;
+
+.reserva {
+  &__titulo {
+    @include titulo($font-size-h1-movil, $font-size-h2);
+    margin-bottom: $padding-xl;
+  }
+
+  &__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: $padding-lg;
+  }
+
+  fieldset {
+    margin: 0;
+    border: none;
+  }
+
+  legend {
+    float: left; 
+    width: 100%;
+  }
+
+  &__campos {
+    clear: both;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $padding-md;
+
+    @include respond-to("desktop") {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: $padding-xl * 2;
+    }
+  }
+
+  &__textarea {
+    clear: both;
+  }
+
+  &__acciones {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @include respond-to("desktop") {
+    .bloque__titulo {
+      font-size: $font-size-h2;
+    }
+  }
+}

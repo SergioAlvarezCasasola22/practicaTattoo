@@ -1,0 +1,102 @@
+
+@use "sass:map";
+@use "variables" as *;
+
+// ---------- Breakpoints ----------
+$breakpoints: (
+  "tablet": (
+    min-width: 600px,
+  ),
+  "desktop": (
+    min-width: 1024px,
+  ),
+  "large": (
+    min-width: 1440px,
+  ),
+);
+
+@mixin respond-to($breakpoint) {
+  $raw-query: map.get($breakpoints, $breakpoint);
+
+  @if $raw-query {
+    $query: "";
+
+    @each $prop, $value in $raw-query {
+      
+      @if $query == "" {
+        $query: "(#{$prop}: #{$value})";
+      } @else {
+        $query: "#{$query} and (#{$prop}: #{$value})";
+      }
+    }
+
+    @media #{$query} {
+      @content;
+    }
+  } @else {
+    @error "No se encontró el breakpoint `#{$breakpoint}`. "
+      + "Revisa que esté definido en el mapa $breakpoints.";
+  }
+}
+
+// Botones 
+@mixin boton($bg-color, $text-color, $hover-color, $active-color) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $padding-sm;
+  padding: $padding-sm $padding-lg;
+  border: none;
+  border-radius: $bordes-md;
+  background-color: $bg-color;
+  color: $text-color;
+  font-family: $font-stack-parrafo;
+  font-size: $font-size-buttton;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color $transicion, transform $transicion;
+
+  &:hover {
+    background-color: $hover-color;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    background-color: $active-color;
+    transform: translateY(0);
+  }
+}
+
+// Flex
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Cards
+@mixin tarjeta($padding: $padding-md) {
+  background-color: $color-fondo-surface;
+  border-radius: $bordes-lg;
+  padding: $padding;
+}
+
+// Título
+@mixin titulo($size-movil, $size-desktop) {
+  font-family: $font-stack-encabezado;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.15;
+  font-size: $size-movil;
+
+  @include respond-to("desktop") {
+    font-size: $size-desktop;
+  }
+}

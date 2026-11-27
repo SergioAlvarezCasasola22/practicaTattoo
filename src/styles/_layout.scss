@@ -1,0 +1,116 @@
+@use "globals" as *;
+
+
+html {
+  font-size: 16px;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: $font-stack-parrafo;
+  font-size: $font-size-body;
+  line-height: 1.5;
+  background-color: $color-fondo-background;
+  color: $color-secundarios-off-white;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+// Contenedor
+.container {
+  width: 100%;
+  max-width: $ancho-maximo;
+  margin: 0 auto;
+  padding: 0 $grid-margin-movil;
+
+  @include respond-to("desktop") {
+    padding: 0 $padding-xl;
+  }
+}
+
+// ---------- Rejilla ----------
+// 4 columnas en móvil y 12 en escritorio, como en Figma
+.grid {
+  display: grid;
+  grid-template-columns: repeat($grid-columns-movil, 1fr);
+  gap: $grid-colum-grap-movil;
+
+  @include respond-to("desktop") {
+    grid-template-columns: repeat($grid-columns, 1fr);
+    gap: $grid-colum-grap;
+  }
+}
+
+// Por defecto cada hijo ocupa todo el ancho en móvil
+.grid > * {
+  grid-column: 1 / -1;
+}
+
+
+@include respond-to("desktop") {
+  @for $i from 1 through $grid-columns {
+    .col-desktop-#{$i} {
+      grid-column: span $i;
+    }
+  }
+}
+
+$espaciados: (
+  "xs": $padding-xs,
+  "sm": $padding-sm,
+  "md": $padding-md,
+  "lg": $padding-lg,
+  "xl": $padding-xl,
+);
+
+@each $nombre, $valor in $espaciados {
+  .mt-#{$nombre} {
+    margin-top: $valor;
+  }
+
+  .mb-#{$nombre} {
+    margin-bottom: $valor;
+  }
+}
+
+header,
+main,
+footer {
+  width: 100%;
+}
+
+main {
+  padding: $padding-xl 0;
+
+  @include respond-to("desktop") {
+    padding: $padding-xl * 2 0;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,64 @@
+
+// Colores 
+$input: #c4c4c4;
+$color-boton-default: #39ff88; 
+$color-boton-over: #2ed972;
+$color-boton-pressed: #1fa855;
+$color-fondo-background: #0d0d0d;
+$color-fondo-surface: #1f1f1f;
+$color-primarios-neon-green: #39ff88;
+$color-primarios-black: #0d0d0d;
+$color-secundarios-dark-gray: #1f1f1f;
+$color-secundarios-off-white: #f5f5f5;
+$color-texto-text: #0d0d0d;
+$color-input-input: #4c4c4c;
+
+// Tipografía 
+$font-size-cartas: 0.875rem;
+$font-size-buttton: 1rem;
+$font-size-body: 1rem;
+$font-size-h2: 2rem;
+$font-size-h1: 3rem;
+
+$font-size-h1-movil: 2rem;
+$font-size-h2-movil: 1.5rem;
+
+$font-family-encabezado: syne;
+$font-family-parrafo: inter;
+
+// Componentes
+$bordes-sm: 0.25rem;
+$bordes-md: 0.5rem;
+$bordes-lg: 1rem;
+$icono-sm: 1rem;
+$icono-md: 1.5rem;
+$icono-lg: 2rem;
+$icono-sistema-diseño: 5.125rem;
+
+// Layout
+$grid-columns: 12; 
+$grid-colum-grap: 1.25rem;
+$grid-columns-widht: 4.6875rem;
+
+$grid-columns-movil: 4; 
+$grid-colum-grap-movil: 1rem;
+$grid-margin-movil: 1.5rem;
+
+$padding-xs: 0.25rem;
+$padding-sm: 0.5rem;
+$padding-md: 1rem;
+$padding-lg: 1.5rem;
+$padding-xl: 2rem;
+
+// Variables definidas a mano
+$font-stack-encabezado: "Syne", sans-serif;
+$font-stack-parrafo: "Inter", sans-serif;
+
+// Ancho máximo del contenido en escritorio 
+$ancho-maximo: 75rem;
+
+// Color gris para textos secundarios sobre fondo oscuro
+$color-texto-secundario: #a3a3a3;
+
+// Duración de las transiciones
+$transicion: 0.3s ease;

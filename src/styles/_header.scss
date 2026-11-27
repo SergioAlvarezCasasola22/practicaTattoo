@@ -1,0 +1,89 @@
+
+@use "globals" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba($color-fondo-background, 0.95);
+  border-bottom: 1px solid $color-fondo-surface;
+
+  &__contenido {
+    display: flex;
+    flex-direction: column;
+    gap: $padding-sm;
+    padding-top: $padding-md;
+    padding-bottom: $padding-sm;
+
+    @include respond-to("desktop") {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: $padding-lg;
+      padding-bottom: $padding-lg;
+    }
+  }
+
+  // Logo
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: $padding-sm;
+    color: $color-secundarios-off-white;
+    text-decoration: none;
+    font-family: $font-stack-encabezado;
+    font-size: 1.25rem;
+    font-weight: 600;
+
+    img {
+      width: $icono-md;
+      height: $icono-md;
+    }
+
+    @include respond-to("desktop") {
+      font-size: 1.75rem;
+
+      img {
+        width: $icono-lg;
+        height: $icono-lg;
+      }
+    }
+  }
+
+  // Navegación
+  nav {
+    ul {
+      @include flex-between;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @include respond-to("desktop") {
+        gap: $padding-xl * 2;
+      }
+
+      li {
+        a {
+          display: block;
+          padding: $padding-xs 0;
+          color: $color-secundarios-off-white;
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-decoration: none;
+          border-bottom: 2px solid transparent;
+          transition: color $transicion, border-color $transicion;
+
+          @include respond-to("desktop") {
+            font-size: $font-size-cartas;
+          }
+
+          &:hover,
+          &.activo {
+            color: $color-primarios-neon-green;
+            border-color: $color-primarios-neon-green;
+          }
+        }
+      }
+    }
+  }
+}

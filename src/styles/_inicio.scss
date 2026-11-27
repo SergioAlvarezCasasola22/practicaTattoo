@@ -1,0 +1,126 @@
+// =============================================================
+// _inicio.scss
+// Estilos de la landing (index.html): hero y artistas residentes
+// =============================================================
+@use "globals" as *;
+
+// Animación de entrada para el hero
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ---------- Hero ----------
+.hero {
+  align-items: center;
+  row-gap: $padding-xl;
+
+  &__texto {
+    display: flex;
+    flex-direction: column;
+    gap: $padding-xl;
+    animation: aparecer 0.8s ease both;
+
+    @include respond-to("desktop") {
+      align-items: flex-start;
+      gap: $padding-xl * 2;
+    }
+  }
+
+  &__titulo {
+    @include titulo($font-size-h1-movil, $font-size-h1);
+  }
+
+  // Galería: una imagen grande y dos pequeñas debajo
+  &__galeria {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $padding-sm;
+    animation: aparecer 0.8s ease 0.2s both;
+
+    @include respond-to("desktop") {
+      gap: $padding-md;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: $bordes-md;
+      object-fit: cover;
+    }
+  }
+
+  &__img-grande {
+    grid-column: 1 / -1;
+    aspect-ratio: 2 / 1;
+  }
+
+  &__img-pequena {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+// ---------- Artistas residentes ----------
+.artistas {
+  margin-top: $padding-xl * 2;
+
+  &__intro {
+    max-width: 40rem;
+    margin: 0 auto $padding-xl;
+    text-align: center;
+  }
+
+  &__kicker {
+    color: $color-primarios-neon-green;
+    font-family: $font-stack-encabezado;
+    font-size: $font-size-cartas;
+    font-weight: 600;
+  }
+
+  &__titulo {
+    margin: $padding-xs 0 $padding-sm;
+    font-family: $font-stack-encabezado;
+    font-size: $font-size-body;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    @include respond-to("desktop") {
+      font-size: 1.125rem;
+    }
+  }
+
+  &__descripcion {
+    font-family: $font-stack-encabezado;
+    font-size: $font-size-cartas;
+
+    @include respond-to("desktop") {
+      font-size: $font-size-body;
+    }
+  }
+
+  // Móvil: 1 columna / Tablet: 2 / Escritorio: 3
+  &__lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $grid-colum-grap-movil;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include respond-to("tablet") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to("desktop") {
+      grid-template-columns: repeat(3, 1fr);
+      gap: $grid-colum-grap;
+    }
+  }
+}

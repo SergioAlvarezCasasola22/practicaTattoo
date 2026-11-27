@@ -1,0 +1,157 @@
+@use "globals" as *;
+
+.acento {
+  color: $color-primarios-neon-green;
+}
+
+// Botón principal
+.btn {
+  @include boton(
+    $color-boton-default,
+    $color-texto-text,
+    $color-boton-over,
+    $color-boton-pressed
+  );
+
+  
+  width: 100%;
+
+  @include respond-to("desktop") {
+    width: auto;
+  }
+
+  &__icono {
+    width: $icono-sm;
+    height: $icono-sm;
+  }
+}
+
+$estados: (
+  "abierta": $color-primarios-neon-green,
+  "espera": $color-texto-secundario,
+);
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: $padding-xs;
+  padding: $padding-xs $padding-sm;
+  border-radius: $bordes-lg;
+  background-color: rgba($color-primarios-black, 0.8);
+  font-size: 0.625rem;
+  color: $color-secundarios-off-white;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  @each $estado, $color in $estados {
+    &--#{$estado}::before {
+      background-color: $color;
+    }
+  }
+}
+
+//Tarjeta de artista
+.tarjeta-artista {
+  @include tarjeta($padding-sm);
+  transition: transform $transicion, box-shadow $transicion;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba($color-primarios-neon-green, 0.15);
+  }
+
+  &__imagen {
+    position: relative;
+    overflow: hidden;
+    border-radius: $bordes-md;
+
+    img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      transition: transform $transicion;
+    }
+
+    .etiqueta {
+      position: absolute;
+      top: $padding-sm;
+      right: $padding-sm;
+    }
+  }
+
+  &:hover &__imagen img {
+    transform: scale(1.05);
+  }
+
+  &__nombre {
+    margin-top: $padding-md;
+    font-family: $font-stack-encabezado;
+    font-size: $font-size-body;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  &__texto {
+    margin: $padding-xs 0 $padding-sm;
+    font-size: $font-size-cartas;
+    color: $color-texto-secundario;
+  }
+}
+
+// Cajas del formulario
+.bloque {
+  @include tarjeta($padding-lg);
+
+  &__titulo {
+    margin-bottom: $padding-lg;
+    font-family: $font-stack-encabezado;
+    font-size: $font-size-h2-movil;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+// Campos del formulario
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: $padding-xs;
+
+  label {
+    font-size: 0.75rem;
+    color: $input;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: $padding-sm $padding-md;
+    border: 1px solid $color-primarios-neon-green;
+    border-radius: $bordes-sm;
+    background-color: $color-input-input;
+    color: $color-secundarios-off-white;
+    font-family: $font-stack-parrafo;
+    font-size: $font-size-body;
+    transition: border-color $transicion, box-shadow $transicion;
+
+    &::placeholder {
+      color: $input;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-boton-over;
+      box-shadow: 0 0 0 3px rgba($color-primarios-neon-green, 0.25);
+    }
+  }
+
+  textarea {
+    min-height: 8rem;
+    resize: vertical;
+  }
+}

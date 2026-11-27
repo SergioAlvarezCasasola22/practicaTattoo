@@ -1,5 +1,8 @@
+// Aqui se importan los estilos globales y los módulos de SCSS para la web.
 @use "globals" as *;
 @use "layout";
 @use "components";
 @use "header";
 @use "footer";
+@use "inicio";
+@use "formulario";
